@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Wrapper -->
+    <div class="bg-[linear-gradient(160deg,_#112d4e_0%,_#3f72af_100%)] w-[100vw] h-[100vh] flex flex-col items-center gap-6 text-white overflow-x-hidden">
+        <h1 class="text-3xl leading-6 mt-4 font-bold">WEATHER APP</h1>
+
+        <!-- Butthon switch section -->
+        <div data-tab-container class="w-5/12 h-10 mt-8 text-lg flex flex-row justify-between">
+            <button data-yourWeatherBtn class="w-32 p-1">Your Weather</button>
+            <button data-searchWeatherBtn class="w-36 p-1">Search Weather</button>
+        </div>
+
+        
+
+         
+        <div class="relative flex flex-col items-center w-full">
+           
+            <!-- search form -> form-container-->
+             <form class="form-container w-5/12 h-12 mt-6  justify-between hidden" data-searchForm>
+                <input placeholder="Search for City..." data-searchInput class="w-11/12 bg-gray-500 rounded-lg p-3">
+                <button class="btn" type="submit">
+                    <img src="./images/search.png" loading="lazy" class="w-12 h-12 p-2 rounded-full bg-gray-600">
+                </button>
+            </form>
+        
+            <!-- Location permission section -->
+            <div data-permission-container class="absolute w-5/12 hidden flex-col justify-center items-center gap-4 mt-8">
+                <img src="./images/location.png" loading="lazy" height="80px" width="80px">
+                <p>GRANT LOCATION ACCESS</p>
+                <P>Allow Access to get weather Information</P>
+                <button data-locationAccessBtn class="border rounded-lg w-40 text-lg mt-4 h-10">GRANT ACCESS</button>
+            </div>
+
+            <!-- Error occured -->
+            <div data-errorContainer class="absolute  flex-col justify-center items-center mt-8 text-lg hidden">
+                <img src="./images/not-found.png" loading="lazy" class="w-72 h-72" >
+                <p>Location not-found</p>
+
+            </div>
+
+            <!-- Loading section -->
+            <div data-loading-container class="absolute w-5/12 flex-col justify-center items-center gap-6 mt-14 hidden">
+                <img src="./images/loading.gif" loading="lazy" height="150px" width="150px">
+                <p class="text-2xl font-semibold">LOADING</p>
+            </div>
+        
+            <!-- Weather Info Section -->
+            <div data-weatherInfo-container class="w-5/12  flex-col justify-center items-center mt-8 gap-4 hidden">
+                <div class="flex gap-2">
+                    <p data-cityName class="text-2xl font-semibold leading-7"></p>
+                    <img data-countryIcon class="w-10 h-10">
+                </div>
+
+                <p data-description class="text-xl font-semibold leading-7"></p>
+
+                <img data-weatherIcon class="w-24 h-24">
+
+                <p data-temperature class="text-3xl font-semibold leading-7"></p>
+
+                <div class="flex justify-between mt-4 w-full">
+                    <div class="flex flex-col w-3/12 h-40 border rounded-lg bg-gray-400 justify-center items-center">
+                        <img src="./images/wind.png" loading="lazy" width="40px" height="40px">
+                        <p>WINDSPEED</p>
+                        <P data-windspeed></P>
+                    </div>
+
+                    <div class="flex flex-col w-3/12 h-40 border rounded-lg bg-gray-400 justify-center items-center">
+                        <img src="./images/humidity.png" loading="lazy" width="40px" height="40px">
+                        <p>HUMIDITY</p>
+                        <P data-humidity></P>
+                    </div>
+
+                    <div class="flex flex-col w-3/12 h-40 border rounded-lg bg-gray-400 justify-center items-center">
+                        <img src="./images/cloud.png" loading="lazy" width="40px" height="40px">
+                        <p>CLOUDS</p>
+                        <P data-clouds></P>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
